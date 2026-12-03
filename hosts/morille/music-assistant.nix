@@ -8,11 +8,14 @@
 
 {
   virtualisation.oci-containers.containers.music-assistant = {
-    image = "ghcr.io/music-assistant/server:latest";
+    # Upstream server image with the community YouTube Music (Free)
+    # provider pre-installed:
+    # https://github.com/sproft/ytmusic-free-provider
+    image = "ghcr.io/sproft/ytmusic-free-provider:latest";
 
     # Boot with the cached image: an appliance must be able to start
     # without the network. Update manually:
-    #   sudo podman pull ghcr.io/music-assistant/server:latest
+    #   sudo podman pull ghcr.io/sproft/ytmusic-free-provider:latest
     #   sudo systemctl restart podman-music-assistant
     pull = "missing";
 
