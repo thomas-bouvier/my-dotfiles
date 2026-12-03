@@ -485,10 +485,10 @@
     "my-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1781247279,
-        "narHash": "sha256-yxWTLkj95OHfaId6hZmbKblQUog6yVjni66NQ2TlM88=",
+        "lastModified": 1796332591,
+        "narHash": "sha256-wRu98/CgPNkVyaKTpmnlV2np9tcEG9AF5Y42JEh3n4E=",
         "ref": "main",
-        "rev": "e663ecfca50a348b42b03f6ec6866906d1bd9ac6",
+        "rev": "f5569e74b0f87030a3a36110942bb023381ef926",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/thomas-bouvier/secrets.git"

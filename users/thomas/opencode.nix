@@ -13,18 +13,22 @@
     tui.theme = lib.mkForce "nord";
 
     settings = {
-      model = "mistral/zai-glm-5-3";
+      model = "scaleway/glm-5.3";
 
       provider = {
         scaleway = {
+          name = "Scaleway Generative APIs";
+          npm = "@ai-sdk/openai-compatible";
           options = {
             apiKey = "{file:${config.sops.secrets.scaleway_key.path}}";
             baseURL = "https://api.scaleway.ai/v1";
+            # optional: pin billing to a specific Project
+            # baseURL = "https://api.scaleway.ai/<PROJECT_ID>/v1";
           };
 
           models = {
-            qwen36 = {
-              name = "qwen3.6-35b-a3b";
+            "glm-5.3" = {
+              name = "GLM 5.3";
             };
           };
         };
