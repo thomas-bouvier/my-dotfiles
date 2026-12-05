@@ -13,7 +13,7 @@
     tui.theme = lib.mkForce "nord";
 
     settings = {
-      model = "scaleway/glm-5.3";
+      model = "scaleway/deepseek-v4.1-flash-1017";
 
       provider = {
         scaleway = {
@@ -29,6 +29,9 @@
           models = {
             "glm-5.3" = {
               name = "GLM 5.3";
+            };
+            "deepseek-v4.1-flash-1017" = {
+              name = "DeepSeek v4.1-flash";
             };
           };
         };
