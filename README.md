@@ -82,6 +82,7 @@ Connect your machine to your Tailscale network and authenticate in your browser:
 
 ```console
 sudo tailscale up
+sudo tailscale set --exit-node=fr-mrs-wg-001.mullvad.ts.net
 ```
 
 In Dolphin (or somewhere else), use `smb://user@ip` to connect to a remote SMB share.

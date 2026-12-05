@@ -126,6 +126,7 @@
       git
       tailscale
       wget
+      dig
       util-linux
       dosfstools
       exfatprogs
