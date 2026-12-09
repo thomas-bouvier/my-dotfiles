@@ -48,6 +48,16 @@
     display_auto_detect=1
   '';
 
+  # On a Pi 4 the LEDs hang off the VPU GPIO expander, which the base
+  # DTB's `act_led_*` and `pwr_led_*` dtparams cannot reach: turn them
+  # off through device-tree overlays instead. `eth` is the Ethernet port
+  # LEDs, `act` the green activity LED and `pwr` the red power LED.
+  hardware.raspberry-pi."4".leds = {
+    act.disable = true;
+    pwr.disable = true;
+    eth.disable = true;
+  };
+
   # Stage only what the `nixos-hardware` firmware script (which also
   # defines this option with `mkForce` and runs first) does not. Its own
   # files (GPU boot code, device trees, overlays, config.txt) are copied
@@ -55,6 +65,10 @@
   sdImage.populateFirmwareCommands = lib.mkForce ''
     cp ${config.system.build.toplevel}/kernel firmware/Image
     cp ${config.system.build.toplevel}/initrd firmware/initrd
+    # The LED overlays above are merged into the DTB in the Nix store:
+    # load that one instead of the vendor DTB staged by the script that
+    # ran first. The Pi 4 Model B always picks this file name.
+    cp ${config.hardware.deviceTree.package}/broadcom/bcm2711-rpi-4-b.dtb firmware/bcm2711-rpi-4-b.dtb
     echo "init=${config.system.build.toplevel}/init $(cat ${config.system.build.toplevel}/kernel-params)" > firmware/cmdline.txt
   '';
 
@@ -92,9 +106,9 @@
   boot.kernelParams = [ "boot.shell_on_fail" ];
 
   # The boot chain above never consults the system profile: the
-  # firmware loads a fixed kernel and a fixed `init=` path. Rebuilds
-  # must rewrite those files, or every reboot reverts to the
-  # generation the SD image was built from. NixOS calls this installer
+  # firmware loads a fixed kernel, DTB and `init=` path. Rebuilds must
+  # rewrite those files, or every reboot reverts to the generation the
+  # SD image was built from. NixOS calls this installer
   # on every `nixos-rebuild switch`/`boot` with the new system path as
   # argument; it replaces the extlinux installer from
   # `sd-image-aarch64`, which wrote an unused menu to /boot.
@@ -124,6 +138,12 @@
       cp "$system/initrd" "$firmware/initrd.tmp"
       sync
       mv -f "$firmware/initrd.tmp" "$firmware/initrd"
+      # The firmware loads this DTB from the partition, so staged LED
+      # (and other device-tree) overlays only apply once it is rewritten.
+      cp ${config.hardware.deviceTree.package}/broadcom/bcm2711-rpi-4-b.dtb \
+        "$firmware/bcm2711-rpi-4-b.dtb.tmp"
+      sync
+      mv -f "$firmware/bcm2711-rpi-4-b.dtb.tmp" "$firmware/bcm2711-rpi-4-b.dtb"
       printf 'init=%s/init %s\n' "$system" "$(cat "$system/kernel-params")" \
         > "$firmware/cmdline.txt.tmp"
       sync
@@ -133,9 +153,9 @@
   );
 
   # The installer above writes to the firmware partition, so mount it
-  # at runtime instead of `sd-image.nix`'s `noauto` default. Device
-  # trees, overlays and GPU boot code are only refreshed by a new SD
-  # image — fine while the kernel generation does not change.
+  # at runtime instead of `sd-image.nix`'s `noauto` default. GPU boot
+  # code and overlays are only refreshed by a new SD image; the device
+  # tree, kernel and initrd follow the running generation.
   fileSystems."/boot/firmware".options = lib.mkForce [ "nofail" ];
 
   # ---------------------------------------------------------------------------
