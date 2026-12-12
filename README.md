@@ -55,6 +55,11 @@ This configuration supports multiple hosts as documented in [`hosts/README.md`](
 
 Some packages require manual configuration.
 
+### YubiKey
+
+New to YubiKey hardware keys? Follow [docs/YUBIKEY.md](docs/YUBIKEY.md) to generate
+and use a hardware-backed SSH key.
+
 ### Atuin
 
 If you imported `age` keys, just login to retrieve your shell history:
