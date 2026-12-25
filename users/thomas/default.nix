@@ -169,7 +169,6 @@ in
         ryubing
         luanti
         nicotine-plus
-        mixxx
 
         # Audio
         kdePackages.elisa
