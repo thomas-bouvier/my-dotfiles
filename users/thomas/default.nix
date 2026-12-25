@@ -173,6 +173,7 @@ in
 
         # Audio
         kdePackages.elisa
+        sustain
         yt-dlp
         ffmpeg
 

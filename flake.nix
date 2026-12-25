@@ -117,6 +117,7 @@
         nix-vscode-extensions.overlays.default
         (import ./overlays/coi.nix)
         (import ./overlays/signal-nord)
+        (import ./overlays/sustain.nix)
       ];
 
       mkUnstableOverlay = final: prev: {
