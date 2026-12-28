@@ -128,7 +128,7 @@ in
         oras
 
         # Development
-        python314
+        python315
         mise
         ruff
         nodejs
