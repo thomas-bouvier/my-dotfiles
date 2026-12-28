@@ -129,6 +129,7 @@ in
 
         # Development
         python314
+        mise
         ruff
         nodejs
         basedpyright
